@@ -130,16 +130,29 @@ Hex values for black, light and white are in their JSON files.
 - `configurations/` — per-application configs, generated (mintty, Windows
   Terminal, IntelliJ) and hand-maintained (oh-my-bash, mc/newt, aptitude);
   see [configurations/README.md](configurations/README.md).
+- `emitters/` — one script per app port this fork actually uses day to day
+  (Ghostty, Neovim, lightline), each reading the generated
+  `tritium-<variant>.json` files (never `tritium.py` internals) and writing
+  that app's native format for all four variants. `emitters/run_all.py`
+  runs all of them. See [emitters/README.md](emitters/README.md).
+- `ghostty/tritium-{dark,black,light,white}` — generated Ghostty theme
+  files (`emitters/ghostty.py`).
+- `nvim/colors/tritium.lua` — generated Neovim colorscheme, all four
+  variants in one file, transparent background, magenta cursor, italic
+  comments (`emitters/nvim.py`).
+- `nvim/autoload/lightline/colorscheme/tritium_{dark,black,light,white}.vim`
+  — generated lightline colorschemes (`emitters/lightline.py`).
 
 Regenerate everything with:
 
 ```sh
 python3 tritium.py
+python3 emitters/run_all.py
 ```
 
 No dependencies beyond the Python standard library. The generated files are
-kept in sync automatically: a GitHub workflow reruns the generator on every
-push that touches `tritium.py` and commits the result.
+kept in sync automatically: a GitHub workflow reruns both steps on every
+push that touches `tritium.py` or `emitters/` and commits the result.
 
 ## Tuning
 
