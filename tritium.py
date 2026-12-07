@@ -1,10 +1,16 @@
-"""Generate the OkSelenized palettes (dark, black, light).
+"""Generate the Tritium palettes (dark, black, light, white).
 
 Selenized re-derived in OKLCH: Selenized's hues, lightness ladders and
 bright-accent tiers, with all accents pinned to one uniform Oklab lightness
 per variant (the OkSolar idea) and chroma clamped to the sRGB gamut.
 
-Outputs okselenized-<variant>.json / .minttyrc and preview.html.
+Forked from koppor/okselenized (same method, three variants) to add the
+fourth variant Selenized itself defines (white) and two monotones
+(bg_15, dim_1) that terminal colorschemes for Neovim/lightline expect, so
+all four variants can be shipped to all three app targets. See README.md
+for the full lineage back to Solarized.
+
+Outputs tritium-<variant>.json / .minttyrc and preview.html.
 """
 import json
 import math
@@ -24,31 +30,51 @@ ACCENT_HUES = {  # name: (C, H)
 
 # Per-variant design tables, anchored on the corresponding Selenized variant
 # measured in OKLCH. monotones: name -> (L, C, H). accent_l is the uniform
-# Oklab accent lightness (ponytail: the calibration knob — raising it gives
-# airier accents but shrinks sRGB gamut for red/magenta). br_delta is the
-# bright tier's lightness offset (negative on light: brighter == darker
+# Oklab accent lightness (the calibration knob — raising it gives airier
+# accents but shrinks sRGB gamut for red/magenta). br_delta is the bright
+# tier's lightness offset (negative on light/white: brighter == darker
 # there). floors are WCAG minimums, chosen to match or beat Selenized.
+#
+# bg_15 and dim_1 are not in upstream Selenized's core six monotones; they
+# exist because some app ports (e.g. selenized.nvim) use them for subtle
+# selectable-block backgrounds and autocomplete-preview text. Where the
+# underlying monotone has zero chroma (black, white) there's no separate
+# hue to lean on, so bg_15 sits at the midpoint lightness between bg_0 and
+# bg_1, and dim_1 == dim_0. Where there is hue (dark, light) bg_15/dim_1
+# follow Selenized's own convention of nudging dim_1 toward yellow for
+# autocomplete text; light keeps dim_1 == dim_0 as upstream does.
 VARIANTS = {
     "dark": dict(
         monotones={"bg_0": (33.2, 0.040, 220), "bg_1": (37.6, 0.040, 220),
-                   "bg_2": (44.7, 0.037, 220), "dim_0": (62.5, 0.020, 220),
+                   "bg_2": (44.7, 0.037, 220), "bg_15": (35.4, 0.040, 220),
+                   "dim_0": (62.5, 0.020, 220), "dim_1": (62.5, 0.020, 95),
                    "fg_0": (79.2, 0.012, 220), "fg_1": (87.5, 0.010, 220)},
         accent_l=67.0, br_delta=4.5, chroma_scale=1.0,
         floors=dict(fg=6.0, dim=3.2, accent=3.5),
     ),
     "black": dict(  # neutral near-black monotones, accents slightly darker
         monotones={"bg_0": (21.0, 0.0, 220), "bg_1": (26.5, 0.0, 220),
-                   "bg_2": (35.0, 0.0, 220), "dim_0": (57.0, 0.0, 220),
+                   "bg_2": (35.0, 0.0, 220), "bg_15": (23.75, 0.0, 220),
+                   "dim_0": (57.0, 0.0, 220), "dim_1": (57.0, 0.0, 220),
                    "fg_0": (78.5, 0.0, 220), "fg_1": (90.0, 0.0, 220)},
         accent_l=65.0, br_delta=4.5, chroma_scale=1.0,
         floors=dict(fg=8.5, dim=3.9, accent=4.0),
     ),
     "light": dict(  # cream backgrounds, teal foregrounds, accents darker
         monotones={"bg_0": (96.4, 0.033, 90), "bg_1": (91.7, 0.032, 90),
-                   "bg_2": (84.9, 0.032, 90), "dim_0": (67.4, 0.012, 168),
+                   "bg_2": (84.9, 0.032, 90), "bg_15": (91.7, 0.032, 90),
+                   "dim_0": (67.4, 0.012, 168), "dim_1": (67.4, 0.012, 168),
                    "fg_0": (50.0, 0.026, 220), "fg_1": (40.7, 0.026, 220)},
         accent_l=58.0, br_delta=-2.0, chroma_scale=1.25,
         floors=dict(fg=5.3, dim=2.6, accent=3.4),
+    ),
+    "white": dict(  # neutral white backgrounds, accents darker
+        monotones={"bg_0": (100.0, 0.0, 220), "bg_1": (94.0, 0.0, 220),
+                   "bg_2": (85.0, 0.0, 220), "bg_15": (94.0, 0.0, 220),
+                   "dim_0": (62.0, 0.0, 220), "dim_1": (62.0, 0.0, 220),
+                   "fg_0": (42.0, 0.0, 220), "fg_1": (30.0, 0.0, 220)},
+        accent_l=52.0, br_delta=-2.0, chroma_scale=1.30,
+        floors=dict(fg=7.0, dim=3.5, accent=4.0),
     ),
 }
 
@@ -152,6 +178,7 @@ def check(palette, spec):
         d = palette["br_" + n]["oklch"][0] - palette[n]["oklch"][0]
         assert d * sign > 0, "bright tier on wrong side"
     assert len(set(ANSI)) == 16 and all(n in palette for n in ANSI)
+    assert "bg_15" in palette and "dim_1" in palette, "missing nvim-port monotones"
 
 def preview_block(title, p):
     bg = p["bg_0"]["hex"]
@@ -176,13 +203,13 @@ palettes = {}
 for variant, spec in VARIANTS.items():
     palette = palettes[variant] = build(spec)
     check(palette, spec)
-    with open(os.path.join(here, f"okselenized-{variant}.json"), "w",
+    with open(os.path.join(here, f"tritium-{variant}.json"), "w",
               newline="\n") as f:
-        json.dump({"name": f"OkSelenized {variant}", "palette": palette,
+        json.dump({"name": f"Tritium {variant}", "palette": palette,
                    "ansi": ANSI}, f, indent=2)
-    with open(os.path.join(confdir, f"okselenized-{variant}.minttyrc"), "w",
+    with open(os.path.join(confdir, f"tritium-{variant}.minttyrc"), "w",
               newline="\n") as f:
-        f.write(f"# OkSelenized {variant} - append to ~/.minttyrc\n"
+        f.write(f"# Tritium {variant} - append to ~/.minttyrc\n"
                 f"ForegroundColour={palette['fg_0']['hex']}\n"
                 f"BackgroundColour={palette['bg_0']['hex']}\n"
                 f"CursorColour={palette['fg_1']['hex']}\n")
@@ -197,7 +224,7 @@ for variant, spec in VARIANTS.items():
         print(f"{name:12} {v['hex']:>8}   {L:5.1f} {C:6.3f} {H:6.1f}"
               f"   {wcag(v['hex'], bg):12.2f}")
 
-    row = preview_block(f"OkSelenized {variant}", palette)
+    row = preview_block(f"Tritium {variant}", palette)
     if variant in EVERFOREST:
         row += preview_block(f"Everforest {variant} (medium) — reference",
                              EVERFOREST[variant])
@@ -205,7 +232,7 @@ for variant, spec in VARIANTS.items():
                     f"{row}</div>")
 
 with open(os.path.join(here, "preview.html"), "w", newline="\n") as f:
-    f.write("""<title>OkSelenized</title>
+    f.write("""<title>Tritium</title>
 <style>body{font-family:monospace;background:#1a1a1a;color:#ccc;margin:2em}
 .sw span{display:inline-block;width:3em;height:1.4em;vertical-align:middle;margin-right:.6em}
 code{margin-left:.6em;color:#888}</style>
@@ -217,7 +244,7 @@ WT_KEYS = ["black", "red", "green", "yellow", "blue", "purple", "cyan",
            "brightBlue", "brightPurple", "brightCyan", "brightWhite"]
 schemes = []
 for variant, pal in palettes.items():
-    s = {"name": f"OkSelenized {variant}",
+    s = {"name": f"Tritium {variant}",
          "background": pal["bg_0"]["hex"], "foreground": pal["fg_0"]["hex"],
          "cursorColor": pal["fg_1"]["hex"],
          "selectionBackground": pal["bg_2"]["hex"]}
@@ -246,8 +273,8 @@ ICLS_ATTRS = [("DEFAULT_LINE_COMMENT", "dim_0"),
               ("DEFAULT_ATTRIBUTE", "green")]
 for variant, pal in palettes.items():
     hx = lambda slot: pal[slot]["hex"][1:]
-    parent = "Default" if variant == "light" else "Darcula"
-    lines = [f'<scheme name="OkSelenized {variant}" version="142" '
+    parent = "Default" if variant in ("light", "white") else "Darcula"
+    lines = [f'<scheme name="Tritium {variant}" version="142" '
              f'parent_scheme="{parent}">', "  <colors>"]
     lines += [f'    <option name="{n}" value="{hx(s)}"/>'
               for n, s in ICLS_COLORS]
@@ -261,10 +288,10 @@ for variant, pal in palettes.items():
                   f'        <option name="FOREGROUND" value="{hx(s)}"/>',
                   "      </value>", "    </option>"]
     lines += ["  </attributes>", "</scheme>", ""]
-    with open(os.path.join(confdir, f"okselenized-{variant}.icls"), "w",
+    with open(os.path.join(confdir, f"tritium-{variant}.icls"), "w",
               newline="\n") as f:
         f.write("\n".join(lines))
 
-print("\nwrote okselenized-{dark,black,light}.json, preview.html,\n"
+print("\nwrote tritium-{dark,black,light,white}.json, preview.html,\n"
       "configurations/{minttyrc,icls} per variant, "
       "configurations/windows-terminal.json")

@@ -1,0 +1,20 @@
+# Tritium white - append to ~/.minttyrc
+ForegroundColour=#4d4d4d
+BackgroundColour=#ffffff
+CursorColour=#2e2e2e
+Black=#ebebeb
+Red=#c60018
+Green=#447a00
+Yellow=#806600
+Blue=#0066c9
+Magenta=#b21e80
+Cyan=#007a70
+White=#868686
+BoldBlack=#cecece
+BoldRed=#bc0016
+BoldGreen=#407300
+BoldYellow=#796000
+BoldBlue=#0061bf
+BoldMagenta=#ab137a
+BoldCyan=#00736a
+BoldWhite=#2e2e2e

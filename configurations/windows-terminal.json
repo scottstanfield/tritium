@@ -1,7 +1,7 @@
 {
   "schemes": [
     {
-      "name": "OkSelenized dark",
+      "name": "Tritium dark",
       "background": "#1c3b44",
       "foreground": "#b3bdc0",
       "cursorColor": "#cfd7da",
@@ -24,7 +24,7 @@
       "brightWhite": "#cfd7da"
     },
     {
-      "name": "OkSelenized black",
+      "name": "Tritium black",
       "background": "#181818",
       "foreground": "#b9b9b9",
       "cursorColor": "#dedede",
@@ -47,7 +47,7 @@
       "brightWhite": "#dedede"
     },
     {
-      "name": "OkSelenized light",
+      "name": "Tritium light",
       "background": "#fcf3db",
       "foreground": "#53676e",
       "cursorColor": "#3a4d53",
@@ -68,6 +68,29 @@
       "brightPurple": "#be348c",
       "brightCyan": "#00877c",
       "brightWhite": "#3a4d53"
+    },
+    {
+      "name": "Tritium white",
+      "background": "#ffffff",
+      "foreground": "#4d4d4d",
+      "cursorColor": "#2e2e2e",
+      "selectionBackground": "#cecece",
+      "black": "#ebebeb",
+      "red": "#c60018",
+      "green": "#447a00",
+      "yellow": "#806600",
+      "blue": "#0066c9",
+      "purple": "#b21e80",
+      "cyan": "#007a70",
+      "white": "#868686",
+      "brightBlack": "#cecece",
+      "brightRed": "#bc0016",
+      "brightGreen": "#407300",
+      "brightYellow": "#796000",
+      "brightBlue": "#0061bf",
+      "brightPurple": "#ab137a",
+      "brightCyan": "#00736a",
+      "brightWhite": "#2e2e2e"
     }
   ]
 }

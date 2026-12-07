@@ -1,16 +1,16 @@
 #! bash oh-my-bash.module
-# OkSelenized prompt theme for oh-my-bash, based on duru
+# Tritium prompt theme for oh-my-bash, based on duru
 # (https://github.com/ohmybash/oh-my-bash/wiki/Themes#copied-duru)
 # with the full working directory (home spelled out, no ~) instead of
 # the last two dirs.
 #
 # Colors are ANSI slot references, so the prompt renders in whatever
-# OkSelenized variant (dark/black/light) the terminal has applied.
+# Tritium variant (dark/black/light/white) the terminal has applied.
 #
 # Install:
-#   mkdir -p ~/.oh-my-bash/custom/themes/okselenized
-#   cp okselenized.theme.sh ~/.oh-my-bash/custom/themes/okselenized/
-#   # in ~/.bashrc: OSH_THEME="okselenized"
+#   mkdir -p ~/.oh-my-bash/custom/themes/tritium
+#   cp tritium.theme.sh ~/.oh-my-bash/custom/themes/tritium/
+#   # in ~/.bashrc: OSH_THEME="tritium"
 
 SCM_THEME_PROMPT_PREFIX="${_omb_prompt_teal} on ${_omb_prompt_green}"
 SCM_THEME_PROMPT_SUFFIX=""

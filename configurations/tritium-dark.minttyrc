@@ -1,4 +1,4 @@
-# OkSelenized dark - append to ~/.minttyrc
+# Tritium dark - append to ~/.minttyrc
 ForegroundColour=#b3bdc0
 BackgroundColour=#1c3b44
 CursorColour=#cfd7da

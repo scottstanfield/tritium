@@ -1,88 +1,88 @@
-<scheme name="OkSelenized dark" version="142" parent_scheme="Darcula">
+<scheme name="Tritium white" version="142" parent_scheme="Default">
   <colors>
-    <option name="CARET_COLOR" value="cfd7da"/>
-    <option name="CARET_ROW_COLOR" value="284650"/>
-    <option name="GUTTER_BACKGROUND" value="1c3b44"/>
-    <option name="INDENT_GUIDE" value="3d5a63"/>
-    <option name="LINE_NUMBERS_COLOR" value="7b8b90"/>
-    <option name="SELECTION_BACKGROUND" value="3d5a63"/>
-    <option name="WHITESPACES" value="3d5a63"/>
+    <option name="CARET_COLOR" value="2e2e2e"/>
+    <option name="CARET_ROW_COLOR" value="ebebeb"/>
+    <option name="GUTTER_BACKGROUND" value="ffffff"/>
+    <option name="INDENT_GUIDE" value="cecece"/>
+    <option name="LINE_NUMBERS_COLOR" value="868686"/>
+    <option name="SELECTION_BACKGROUND" value="cecece"/>
+    <option name="WHITESPACES" value="cecece"/>
   </colors>
   <attributes>
     <option name="TEXT">
       <value>
-        <option name="FOREGROUND" value="b3bdc0"/>
-        <option name="BACKGROUND" value="1c3b44"/>
+        <option name="FOREGROUND" value="4d4d4d"/>
+        <option name="BACKGROUND" value="ffffff"/>
       </value>
     </option>
     <option name="DEFAULT_LINE_COMMENT">
       <value>
-        <option name="FOREGROUND" value="7b8b90"/>
+        <option name="FOREGROUND" value="868686"/>
       </value>
     </option>
     <option name="DEFAULT_BLOCK_COMMENT">
       <value>
-        <option name="FOREGROUND" value="7b8b90"/>
+        <option name="FOREGROUND" value="868686"/>
       </value>
     </option>
     <option name="DEFAULT_DOC_COMMENT">
       <value>
-        <option name="FOREGROUND" value="7b8b90"/>
+        <option name="FOREGROUND" value="868686"/>
       </value>
     </option>
     <option name="DEFAULT_KEYWORD">
       <value>
-        <option name="FOREGROUND" value="70a843"/>
+        <option name="FOREGROUND" value="447a00"/>
       </value>
     </option>
     <option name="DEFAULT_STRING">
       <value>
-        <option name="FOREGROUND" value="26ab9e"/>
+        <option name="FOREGROUND" value="007a70"/>
       </value>
     </option>
     <option name="DEFAULT_VALID_STRING_ESCAPE">
       <value>
-        <option name="FOREGROUND" value="3bb9ac"/>
+        <option name="FOREGROUND" value="00736a"/>
       </value>
     </option>
     <option name="DEFAULT_NUMBER">
       <value>
-        <option name="FOREGROUND" value="a480db"/>
+        <option name="FOREGROUND" value="7c48bc"/>
       </value>
     </option>
     <option name="DEFAULT_CONSTANT">
       <value>
-        <option name="FOREGROUND" value="a480db"/>
+        <option name="FOREGROUND" value="7c48bc"/>
       </value>
     </option>
     <option name="DEFAULT_FUNCTION_DECLARATION">
       <value>
-        <option name="FOREGROUND" value="5097ef"/>
+        <option name="FOREGROUND" value="0066c9"/>
       </value>
     </option>
     <option name="DEFAULT_CLASS_NAME">
       <value>
-        <option name="FOREGROUND" value="b4910a"/>
+        <option name="FOREGROUND" value="806600"/>
       </value>
     </option>
     <option name="DEFAULT_INTERFACE_NAME">
       <value>
-        <option name="FOREGROUND" value="b4910a"/>
+        <option name="FOREGROUND" value="806600"/>
       </value>
     </option>
     <option name="DEFAULT_METADATA">
       <value>
-        <option name="FOREGROUND" value="d67943"/>
+        <option name="FOREGROUND" value="a54b00"/>
       </value>
     </option>
     <option name="DEFAULT_TAG">
       <value>
-        <option name="FOREGROUND" value="5097ef"/>
+        <option name="FOREGROUND" value="0066c9"/>
       </value>
     </option>
     <option name="DEFAULT_ATTRIBUTE">
       <value>
-        <option name="FOREGROUND" value="70a843"/>
+        <option name="FOREGROUND" value="447a00"/>
       </value>
     </option>
   </attributes>

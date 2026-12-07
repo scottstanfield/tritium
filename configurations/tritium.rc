@@ -1,5 +1,5 @@
-# OkSelenized app tweaks — source from .bashrc/.zshrc:
-#   . /path/to/okselenized.rc
+# Tritium app tweaks — source from .bashrc/.zshrc:
+#   . /path/to/tritium.rc
 
 # mc's default skin uses ANSI blue as panel background — glaring with any
 # lightness-normalized palette. This skin uses the 16 terminal colors and

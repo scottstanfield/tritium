@@ -6,7 +6,7 @@ name: Regenerate palette files
 on:
   push:
     branches: [main]
-    paths: [okselenized.py]
+    paths: [tritium.py]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 okselenized.py
+      - run: python3 tritium.py
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
