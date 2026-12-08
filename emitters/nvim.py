@@ -288,6 +288,12 @@ local function highlights(colors)
     hi['@tag.builtin']      = 'Special'
     hi['@tag.attribute']    = 'Identifier'
     hi['@tag.delimiter']    = 'Delimiter'
+    -- Without an explicit entry, @markup.raw/@markup.raw.block fall through
+    -- to the generic @markup capture, which Neovim's builtin defaults link
+    -- to Special (colors.red) - making every inline code span and fenced
+    -- code block render in red, as if flagging an error.
+    hi['@markup.raw']              = { fg = colors.fg_1, bg = colors.bg_1 }
+    hi['@markup.raw.block']        = { fg = colors.fg_1, bg = colors.bg_1 }
     hi['@markup.raw.block.vimdoc'] = { bg = colors.bg_15 }
     hi['@markup.link']            = 'Identifier'
     hi['@markup.heading']         = { fg = colors.fg_1, bold = true }
